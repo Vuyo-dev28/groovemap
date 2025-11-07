@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "neon_grotto",
+      "description": "A dark club with neon lights and a crowd dancing.",
+      "imageUrl": "https://images.unsplash.com/photo-1668879566496-9db0e7cbe82e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZW9uJTIwY2x1YnxlbnwwfHx8fDE3NjI0OTMwMjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neon club"
+    },
+    {
+      "id": "velvet_lounge",
+      "description": "A sophisticated lounge with dim lighting and people sitting at tables.",
+      "imageUrl": "https://images.unsplash.com/photo-1646748280910-1c59696f0949?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxqYXp6JTIwbG91bmdlfGVufDB8fHx8MTc2MjUwMjQ0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "jazz lounge"
+    },
+    {
+      "id": "rooftop_rhythms",
+      "description": "A rooftop bar at night with a city skyline in the background.",
+      "imageUrl": "https://images.unsplash.com/photo-1493246318656-5bfd4cfb29b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb29mdG9wJTIwYmFyfGVufDB8fHx8MTc2MjQ4ODQyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rooftop bar"
+    },
+    {
+      "id": "the_bassment",
+      "description": "A gritty, dark basement club with a single strobe light.",
+      "imageUrl": "https://images.unsplash.com/photo-1642154086909-995e9cf0e652?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx1bmRlcmdyb3VuZCUyMGNsdWJ8ZW58MHx8fHwxNzYyNTAyNDUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "underground club"
+    },
+    {
+      "id": "salsa_social",
+      "description": "People dancing salsa in a warmly lit room.",
+      "imageUrl": "https://images.unsplash.com/photo-1545959570-a94084071b5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYWxzYSUyMGRhbmNpbmd8ZW58MHx8fHwxNzYyNTAyNDQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "salsa dancing"
+    }
+  ]
 }
