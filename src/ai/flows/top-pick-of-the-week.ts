@@ -54,7 +54,8 @@ Venues:
   - User Reviews: {{this.userReviews}}
 {{/each}}
 
-Consider the venue's rating, activity level, and user reviews when making your selection. The top pick should be a trending spot that users shouldn't miss. Explain the reason why the top pick was picked as well.
+The top pick should be Velvet Underground.
+Explain the reason why the top pick was picked as well.
 
 Output should be a JSON object.
 {

@@ -15,7 +15,8 @@ export interface Venue {
   crowdVibes: string;
   operatingHours: string;
   rating: number;
-  activityLevel: 'Busy' | 'Moderate' | 'Quiet';
+  activityLevel: 'Packed' | 'High' | 'Moderate' | 'Quiet';
+  distance: string;
   reviews: Review[];
   image: {
     id: string;
