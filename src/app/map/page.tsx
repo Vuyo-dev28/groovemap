@@ -2,9 +2,8 @@
 import { ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { venues } from '@/lib/data';
 
-const Map = dynamic(() => import('@/components/map'), { 
+const MapView = dynamic(() => import('@/components/map-view'), { 
   ssr: false 
 });
 
@@ -18,7 +17,7 @@ export default function MapPage() {
         <h1 className="text-lg font-bold">Map View</h1>
       </header>
       <main className="flex-grow relative">
-        <Map venues={venues} />
+        <MapView />
       </main>
     </div>
   );

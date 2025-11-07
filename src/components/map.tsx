@@ -6,7 +6,6 @@ import 'leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility
 import "leaflet-defaulticon-compatibility";
 import type { Venue } from '@/lib/types';
 import Link from 'next/link';
-import React from 'react';
 
 interface MapProps {
   venues: Venue[];
@@ -46,4 +45,4 @@ const Map = ({ venues }: MapProps) => {
   );
 };
 
-export default React.memo(Map);
+export default Map;
