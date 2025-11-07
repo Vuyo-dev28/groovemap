@@ -22,10 +22,10 @@ export default async function Home() {
         </button>
       </header>
 
-      <main className="p-4 space-y-6 pb-24">
+      <main className="p-4 space-y-8 pb-24">
         {topPickVenue && (
           <Link href={`/venue/${topPickVenue.id}`} className="block">
-            <div className="relative rounded-xl overflow-hidden h-60 shadow-lg">
+            <div className="relative rounded-xl overflow-hidden h-64 shadow-md hover:shadow-xl transition-shadow duration-300">
               <Image
                 src={topPickVenue.image.url}
                 alt={topPickVenue.name}
@@ -33,42 +33,24 @@ export default async function Home() {
                 className="object-cover"
                 data-ai-hint={topPickVenue.image.hint}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-end">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 flex flex-col justify-end">
                 <Badge className="bg-primary text-primary-foreground w-fit mb-2 border-transparent">
                   <Star className="w-3 h-3 mr-1.5" />
                   Top Pick of the Week
                 </Badge>
-                <h2 className="text-2xl font-bold text-white">{topPickVenue.name}</h2>
-                <p className="text-sm text-white/80">{topPickVenue.musicType}</p>
-                {topPickVenue.guestDJ && (
-                  <Badge variant="outline" className="mt-2 w-fit border-primary/70 bg-primary/20 text-white backdrop-blur-sm">
-                    Guest DJ: {topPickVenue.guestDJ}
-                  </Badge>
-                )}
-                <div className="flex items-center gap-4 text-xs text-white/90 mt-3">
-                  <div className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                    <span>{topPickVenue.rating}</span>
-                  </div>
-                  <span>{topPickVenue.imGoingCount} going</span>
-                  <span>{topPickVenue.distance}</span>
-                </div>
+                <h2 className="text-3xl font-bold text-white tracking-tight">{topPickVenue.name}</h2>
+                <p className="text-md text-white/90">{topPickVenue.musicType}</p>
               </div>
             </div>
           </Link>
         )}
 
         <section>
-          <h3 className="text-lg font-bold flex items-center mb-4">
+          <h3 className="text-xl font-bold flex items-center mb-4">
             <Flame className="w-5 h-5 mr-2 text-primary" />
             Trending Tonight
           </h3>
           <div className="space-y-3">
-             {topPickVenue && (
-               <Link href={`/venue/${topPickVenue.id}`} key={topPickVenue.id}>
-                  <VenueListItem venue={topPickVenue} isTopPick={true}/>
-               </Link>
-             )}
              {otherVenues.map(venue => (
                 <Link href={`/venue/${venue.id}`} key={venue.id}>
                   <VenueListItem venue={venue} />
@@ -78,9 +60,9 @@ export default async function Home() {
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-background/80 border-t border-border/50 h-20 flex justify-around items-center px-4 backdrop-blur-sm">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background/90 border-t backdrop-blur-sm h-20 flex justify-around items-center px-4">
         <Link href="/" className="flex flex-col items-center gap-1 text-primary">
-          <div className="p-3 bg-primary/10 rounded-lg">
+          <div className="p-3 bg-primary/10 rounded-full">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-list-music"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></svg>
           </div>
           <span className="text-xs font-medium">Explore</span>

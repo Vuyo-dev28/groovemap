@@ -17,30 +17,30 @@ export default function VenueListItem({ venue, isTopPick = false }: VenueListIte
     'text-green-500';
 
   return (
-    <div className="flex items-center gap-4 p-3 rounded-lg bg-card border">
+    <div className="flex items-center gap-4 p-3 rounded-lg bg-card border border-transparent hover:border-border transition-colors">
       <Image
         src={venue.image.url}
         alt={venue.name}
-        width={64}
-        height={64}
-        className="w-16 h-16 rounded-lg object-cover"
+        width={80}
+        height={80}
+        className="w-20 h-20 rounded-lg object-cover"
         data-ai-hint={venue.image.hint}
       />
       <div className="flex-1">
         <div className="flex justify-between items-start">
           <div>
-            <h4 className="font-semibold">{venue.name}</h4>
+            <h4 className="font-semibold text-lg">{venue.name}</h4>
             <p className="text-sm text-muted-foreground">{venue.musicType}</p>
           </div>
-          <div className="flex items-center gap-1 text-sm text-yellow-500">
-            <Star className="w-4 h-4 fill-current" />
-            <span>{venue.rating}</span>
+          <div className="flex items-center gap-1 text-sm text-muted-foreground">
+            <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+            <span className="font-semibold">{venue.rating}</span>
           </div>
         </div>
         <div className="flex items-center gap-4 text-xs text-muted-foreground mt-2">
           <span>{venue.distance}</span>
-          <span>{venue.entryFees}</span>
-          <span className={activityColor}>{venue.activityLevel}</span>
+          <span className="font-medium">{venue.entryFees}</span>
+          <span className={`font-semibold ${activityColor}`}>{venue.activityLevel}</span>
         </div>
       </div>
     </div>
