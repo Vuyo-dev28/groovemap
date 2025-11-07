@@ -34,7 +34,10 @@ export default async function Home() {
       throw new Error("AI returned an unknown venue.");
     }
   } catch (error) {
-    console.error("Failed to get Top Pick of the Week:", error);
+    console.error("Failed to get Top Pick of the Week:", {
+      message: (error as Error).message,
+      stack: (error as Error).stack,
+    });
     // Fallback to the first venue in the list
     topPickVenue = venues[0];
     topPickResult = {
@@ -56,34 +59,38 @@ export default async function Home() {
 
       <main className="p-4 space-y-6 pb-24">
         {topPickVenue && (
-          <div className="relative rounded-xl overflow-hidden h-60">
-            <Image
-              src={topPickVenue.image.url}
-              alt={topPickVenue.name}
-              fill
-              className="object-cover"
-              data-ai-hint={topPickVenue.image.hint}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-end">
-              <Badge className="bg-red-600 text-white w-fit mb-2 border-transparent">
-                <Star className="w-3 h-3 mr-1.5" />
-                Top Pick of the Week
-              </Badge>
-              <h2 className="text-2xl font-bold text-white">{topPickVenue.name}</h2>
-              <p className="text-sm text-white/80">{topPickVenue.musicType}</p>
-              <Badge variant="outline" className="mt-2 w-fit border-red-500/70 bg-red-950/50 text-red-400 backdrop-blur-sm">
-                Guest DJ: ARTBAT
-              </Badge>
-              <div className="flex items-center gap-4 text-xs text-white/90 mt-3">
-                <div className="flex items-center gap-1">
-                  <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                  <span>{topPickVenue.rating}</span>
+          <Link href={`/venue/${topPickVenue.id}`} className="block">
+            <div className="relative rounded-xl overflow-hidden h-60">
+              <Image
+                src={topPickVenue.image.url}
+                alt={topPickVenue.name}
+                fill
+                className="object-cover"
+                data-ai-hint={topPickVenue.image.hint}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-end">
+                <Badge className="bg-red-600 text-white w-fit mb-2 border-transparent">
+                  <Star className="w-3 h-3 mr-1.5" />
+                  Top Pick of the Week
+                </Badge>
+                <h2 className="text-2xl font-bold text-white">{topPickVenue.name}</h2>
+                <p className="text-sm text-white/80">{topPickVenue.musicType}</p>
+                {topPickVenue.guestDJ && (
+                  <Badge variant="outline" className="mt-2 w-fit border-red-500/70 bg-red-950/50 text-red-400 backdrop-blur-sm">
+                    Guest DJ: {topPickVenue.guestDJ}
+                  </Badge>
+                )}
+                <div className="flex items-center gap-4 text-xs text-white/90 mt-3">
+                  <div className="flex items-center gap-1">
+                    <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+                    <span>{topPickVenue.rating}</span>
+                  </div>
+                  <span>{topPickVenue.imGoingCount} going</span>
+                  <span>{topPickVenue.distance}</span>
                 </div>
-                <span>{topPickVenue.imGoingCount} going</span>
-                <span>0.8 mi</span>
               </div>
             </div>
-          </div>
+          </Link>
         )}
 
         <section>
@@ -92,9 +99,15 @@ export default async function Home() {
             Trending Tonight
           </h3>
           <div className="space-y-3">
-             {topPickVenue && <VenueListItem venue={topPickVenue} isTopPick={true}/>}
+             {topPickVenue && (
+               <Link href={`/venue/${topPickVenue.id}`} key={topPickVenue.id}>
+                  <VenueListItem venue={topPickVenue} isTopPick={true}/>
+               </Link>
+             )}
              {otherVenues.map(venue => (
-                <VenueListItem key={venue.id} venue={venue} />
+                <Link href={`/venue/${venue.id}`} key={venue.id}>
+                  <VenueListItem venue={venue} />
+                </Link>
              ))}
           </div>
         </section>

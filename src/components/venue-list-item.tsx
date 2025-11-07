@@ -43,18 +43,6 @@ export default function VenueListItem({ venue, isTopPick = false }: VenueListIte
           <span className={activityColor}>{venue.activityLevel}</span>
         </div>
       </div>
-      <div className="w-24 ml-4">
-        {isTopPick ? (
-          <Button variant="secondary" size="sm" className="w-full bg-primary/20 text-primary-foreground">
-            Join {venue.imGoingCount}
-          </Button>
-        ) : (
-          <Button size="sm" className="w-full bg-primary">
-            <Check className="w-4 h-4 mr-1.5" />
-            I'm Going
-          </Button>
-        )}
-      </div>
     </div>
   );
 }

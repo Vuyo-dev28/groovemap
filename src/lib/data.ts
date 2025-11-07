@@ -1,5 +1,4 @@
 import type { Venue } from './types';
-import { PlaceHolderImages } from './placeholder-images';
 
 export const venues: Venue[] = [
   {
@@ -22,6 +21,9 @@ export const venues: Venue[] = [
     reviews: [
       { id: 1, author: 'Alex', avatar: 'https://i.pravatar.cc/40?u=alex', rating: 5, comment: 'The best techno in the city. The sound system is insane!' },
     ],
+    location: '123 Downtown Ave',
+    vibes: ['Energetic', 'Underground', 'Late Night'],
+    guestDJ: 'ARTBAT'
   },
   {
     id: '2',
@@ -43,6 +45,8 @@ export const venues: Venue[] = [
     reviews: [
       { id: 1, author: 'David', avatar: 'https://i.pravatar.cc/40?u=david', rating: 5, comment: 'Perfect for a date night. The cocktails are top-notch.' },
     ],
+    location: '456 Uptown St',
+    vibes: ['Sophisticated', 'Chill', 'Intimate'],
   },
   {
     id: '3',
@@ -64,5 +68,8 @@ export const venues: Venue[] = [
     reviews: [
       { id: 1, author: 'Ben', avatar: 'https://i.pravatar.cc/40?u=ben', rating: 4, comment: 'The view is breathtaking! Music is mainstream but fun.' },
     ],
+    location: '789 Rooftop Blvd',
+    vibes: ['Trendy', 'Scenic', 'Social'],
+    guestDJ: 'Tiesto'
   },
 ];

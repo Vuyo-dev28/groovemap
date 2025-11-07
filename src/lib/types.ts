@@ -24,4 +24,7 @@ export interface Venue {
     hint: string;
   };
   imGoingCount: number;
+  location: string;
+  vibes: string[];
+  guestDJ?: string;
 }
