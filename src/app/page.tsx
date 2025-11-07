@@ -2,12 +2,13 @@
 
 import type { Venue } from '@/lib/types';
 import { venues } from '@/lib/data';
-import { Search, Flame } from 'lucide-react';
+import { Search, Flame, ListMusic, MapIcon, User } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Star } from 'lucide-react';
 import VenueListItem from '@/components/venue-list-item';
+import { Button } from '@/components/ui/button';
 
 export default async function Home() {
   const topPickVenue = venues.reduce((prev, current) => (prev.rating > current.rating) ? prev : current);
@@ -60,19 +61,18 @@ export default async function Home() {
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-background/90 border-t backdrop-blur-sm h-20 flex justify-around items-center px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
-        <Link href="/" className="flex flex-col items-center gap-1 text-primary">
-          <div className="p-3 bg-primary/10 rounded-full">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-list-music"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></svg>
-          </div>
+      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 h-24 flex justify-around items-center px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.1)]">
+        <Link href="/" className="flex flex-col items-center gap-1.5 text-primary">
+          <ListMusic className="w-6 h-6" />
           <span className="text-xs font-medium">Explore</span>
         </Link>
         <Link href="/map" className="flex flex-col items-center gap-1 text-muted-foreground">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
-          <span className="text-xs">Map</span>
+          <div className="p-4 bg-primary rounded-full -translate-y-4 shadow-lg shadow-primary/40">
+            <MapIcon className="w-6 h-6 text-primary-foreground" />
+          </div>
         </Link>
-        <Link href="#" className="flex flex-col items-center gap-1 text-muted-foreground">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <Link href="/profile" className="flex flex-col items-center gap-1.5 text-muted-foreground">
+          <User className="w-6 h-6" />
           <span className="text-xs">Profile</span>
         </Link>
       </nav>
