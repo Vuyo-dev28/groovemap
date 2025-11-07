@@ -1,4 +1,3 @@
-'use client';
 import { venues } from '@/lib/data';
 import type { Venue } from '@/lib/types';
 import Image from 'next/image';
