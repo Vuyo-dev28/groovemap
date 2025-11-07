@@ -2,7 +2,6 @@
 
 import type { Venue } from '@/lib/types';
 import { venues } from '@/lib/data';
-import { getTopPickOfTheWeek } from '@/ai/flows/top-pick-of-the-week';
 import { Search, Flame } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -11,47 +10,13 @@ import { Star } from 'lucide-react';
 import VenueListItem from '@/components/venue-list-item';
 
 export default async function Home() {
-  const topPickInput = {
-    venues: venues.map((v) => ({
-      name: v.name,
-      musicType: v.musicType,
-      entryFees: v.entryFees,
-      crowdVibes: v.crowdVibes,
-      operatingHours: v.operatingHours,
-      rating: v.rating,
-      activityLevel: v.activityLevel,
-      userReviews: v.reviews.map(r => r.comment),
-    })),
-  };
-
-  let topPickResult = null;
-  let topPickVenue: Venue | undefined = undefined;
-
-  try {
-    topPickResult = await getTopPickOfTheWeek(topPickInput);
-    topPickVenue = venues.find(v => v.name === topPickResult.topPick);
-    if (!topPickVenue) {
-      throw new Error("AI returned an unknown venue.");
-    }
-  } catch (error) {
-    console.error("Failed to get Top Pick of the Week:", {
-      message: (error as Error).message,
-      stack: (error as Error).stack,
-    });
-    // Fallback to the first venue in the list
-    topPickVenue = venues[0];
-    topPickResult = {
-      topPick: topPickVenue.name,
-      reason: "This spot is consistently a crowd favorite with top ratings. A sure bet for a great night out!"
-    };
-  }
-  
+  const topPickVenue = venues.reduce((prev, current) => (prev.rating > current.rating) ? prev : current);
   const otherVenues = venues.filter(v => v.id !== topPickVenue?.id);
 
   return (
     <div className="bg-background text-foreground min-h-screen">
       <header className="p-4 flex justify-between items-center">
-        <h1 className="text-sm font-bold tracking-widest text-primary">GROOVE MAP</h1>
+        <h1 className="text-sm font-bold tracking-widest text-primary">GROOVEFINDER</h1>
         <button>
           <Search className="w-6 h-6 text-foreground" />
         </button>
@@ -69,14 +34,14 @@ export default async function Home() {
                 data-ai-hint={topPickVenue.image.hint}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-end">
-                <Badge className="bg-red-600 text-white w-fit mb-2 border-transparent">
+                <Badge className="bg-accent text-accent-foreground w-fit mb-2 border-transparent">
                   <Star className="w-3 h-3 mr-1.5" />
                   Top Pick of the Week
                 </Badge>
                 <h2 className="text-2xl font-bold text-white">{topPickVenue.name}</h2>
                 <p className="text-sm text-white/80">{topPickVenue.musicType}</p>
                 {topPickVenue.guestDJ && (
-                  <Badge variant="outline" className="mt-2 w-fit border-red-500/70 bg-red-950/50 text-red-400 backdrop-blur-sm">
+                  <Badge variant="outline" className="mt-2 w-fit border-accent/70 bg-accent/20 text-accent-foreground backdrop-blur-sm">
                     Guest DJ: {topPickVenue.guestDJ}
                   </Badge>
                 )}
