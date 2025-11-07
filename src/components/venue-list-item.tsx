@@ -17,7 +17,7 @@ export default function VenueListItem({ venue, isTopPick = false }: VenueListIte
     'text-green-500';
 
   return (
-    <div className="flex items-center gap-4 p-3 rounded-lg bg-card border border-transparent hover:border-border transition-colors">
+    <div className="flex items-center gap-4 p-3 rounded-lg bg-card border hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
       <Image
         src={venue.image.url}
         alt={venue.name}

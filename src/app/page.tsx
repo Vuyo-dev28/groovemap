@@ -25,7 +25,7 @@ export default async function Home() {
       <main className="p-4 space-y-8 pb-24">
         {topPickVenue && (
           <Link href={`/venue/${topPickVenue.id}`} className="block">
-            <div className="relative rounded-xl overflow-hidden h-64 shadow-md hover:shadow-xl transition-shadow duration-300">
+            <div className="relative rounded-xl overflow-hidden h-64 shadow-lg hover:shadow-2xl transition-shadow duration-300">
               <Image
                 src={topPickVenue.image.url}
                 alt={topPickVenue.name}
@@ -60,7 +60,7 @@ export default async function Home() {
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-background/90 border-t backdrop-blur-sm h-20 flex justify-around items-center px-4">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background/90 border-t backdrop-blur-sm h-20 flex justify-around items-center px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.05)]">
         <Link href="/" className="flex flex-col items-center gap-1 text-primary">
           <div className="p-3 bg-primary/10 rounded-full">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-list-music"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></svg>
