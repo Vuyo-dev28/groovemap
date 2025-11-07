@@ -16,10 +16,10 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
   }
 
   const activityColor =
-    venue.activityLevel === 'Packed' ? 'text-red-400' :
-    venue.activityLevel === 'High' ? 'text-orange-400' :
-    venue.activityLevel === 'Moderate' ? 'text-yellow-400' :
-    'text-green-400';
+    venue.activityLevel === 'Packed' ? 'text-red-500' :
+    venue.activityLevel === 'High' ? 'text-orange-500' :
+    venue.activityLevel === 'Moderate' ? 'text-yellow-500' :
+    'text-green-500';
 
   return (
     <div className="bg-background text-foreground min-h-screen">
@@ -31,7 +31,7 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-between">
-          <Link href="/" className="absolute top-4 left-4 bg-black/50 rounded-full p-2">
+          <Link href="/" className="absolute top-4 left-4 bg-black/50 rounded-full p-2 z-10">
             <ChevronLeft className="w-6 h-6 text-white" />
           </Link>
           <div>
@@ -47,34 +47,34 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
 
       <div className="p-4 space-y-6 pb-24">
         {venue.guestDJ && (
-          <div className="bg-destructive/80 text-destructive-foreground p-3 rounded-lg text-center font-bold">
+          <div className="bg-primary/10 text-primary p-3 rounded-lg text-center font-bold border border-primary/20">
             Guest DJ: {venue.guestDJ}
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div className="bg-card p-4 rounded-lg">
+          <div className="bg-card border p-4 rounded-lg">
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <Clock className="w-4 h-4" />
               <span>Hours</span>
             </div>
             <p className="font-semibold">{venue.operatingHours}</p>
           </div>
-          <div className="bg-card p-4 rounded-lg">
+          <div className="bg-card border p-4 rounded-lg">
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <DollarSign className="w-4 h-4" />
               <span>Entry Fee</span>
             </div>
             <p className="font-semibold">{venue.entryFees}</p>
           </div>
-          <div className="bg-card p-4 rounded-lg">
+          <div className="bg-card border p-4 rounded-lg">
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <Users className="w-4 h-4" />
               <span>Crowd Level</span>
             </div>
             <p className={`font-semibold ${activityColor}`}>{venue.activityLevel}</p>
           </div>
-          <div className="bg-card p-4 rounded-lg">
+          <div className="bg-card border p-4 rounded-lg">
             <div className="flex items-center gap-2 text-muted-foreground mb-1">
               <Users className="w-4 h-4" />
               <span>Going Tonight</span>
@@ -85,7 +85,7 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
 
         <div>
           <h2 className="text-muted-foreground mb-2">Music Type</h2>
-          <div className="bg-card p-4 rounded-lg font-semibold">
+          <div className="bg-card border p-4 rounded-lg font-semibold">
             {venue.musicType}
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
           <h2 className="text-muted-foreground mb-2">Vibes</h2>
           <div className="flex flex-wrap gap-2">
             {venue.vibes.map((vibe) => (
-              <Badge key={vibe} variant="outline" className="border-green-500/50 bg-green-950/30 text-green-400">
+              <Badge key={vibe} variant="outline" className="border-green-500/50 bg-green-500/10 text-green-700">
                 {vibe}
               </Badge>
             ))}
@@ -103,14 +103,14 @@ export default function VenueDetailPage({ params }: { params: { id: string } }) 
         
         <div>
           <h2 className="text-muted-foreground mb-2">Location</h2>
-          <div className="bg-card p-4 rounded-lg flex items-center gap-2 font-semibold">
+          <div className="bg-card border p-4 rounded-lg flex items-center gap-2 font-semibold">
             <MapPin className="w-4 h-4 text-primary" />
             <span>{venue.location}</span>
           </div>
         </div>
       </div>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 p-4 flex gap-4 backdrop-blur-sm">
+      <div className="fixed bottom-0 left-0 right-0 bg-background/80 border-t p-4 flex gap-4 backdrop-blur-sm">
         <Button className="flex-1 bg-primary text-primary-foreground font-bold">
           <Users className="w-4 h-4 mr-2"/>
           I'm Going

@@ -11,13 +11,13 @@ type VenueListItemProps = {
 
 export default function VenueListItem({ venue, isTopPick = false }: VenueListItemProps) {
   const activityColor =
-    venue.activityLevel === 'Packed' ? 'text-red-400' :
-    venue.activityLevel === 'High' ? 'text-orange-400' :
-    venue.activityLevel === 'Moderate' ? 'text-yellow-400' :
-    'text-green-400';
+    venue.activityLevel === 'Packed' ? 'text-red-500' :
+    venue.activityLevel === 'High' ? 'text-orange-500' :
+    venue.activityLevel === 'Moderate' ? 'text-yellow-500' :
+    'text-green-500';
 
   return (
-    <div className="flex items-center gap-4 p-3 rounded-lg bg-card">
+    <div className="flex items-center gap-4 p-3 rounded-lg bg-card border">
       <Image
         src={venue.image.url}
         alt={venue.name}
@@ -32,7 +32,7 @@ export default function VenueListItem({ venue, isTopPick = false }: VenueListIte
             <h4 className="font-semibold">{venue.name}</h4>
             <p className="text-sm text-muted-foreground">{venue.musicType}</p>
           </div>
-          <div className="flex items-center gap-1 text-sm text-yellow-400">
+          <div className="flex items-center gap-1 text-sm text-yellow-500">
             <Star className="w-4 h-4 fill-current" />
             <span>{venue.rating}</span>
           </div>

@@ -25,7 +25,7 @@ export default async function Home() {
       <main className="p-4 space-y-6 pb-24">
         {topPickVenue && (
           <Link href={`/venue/${topPickVenue.id}`} className="block">
-            <div className="relative rounded-xl overflow-hidden h-60">
+            <div className="relative rounded-xl overflow-hidden h-60 shadow-lg">
               <Image
                 src={topPickVenue.image.url}
                 alt={topPickVenue.name}
@@ -34,14 +34,14 @@ export default async function Home() {
                 data-ai-hint={topPickVenue.image.hint}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 p-4 flex flex-col justify-end">
-                <Badge className="bg-accent text-accent-foreground w-fit mb-2 border-transparent">
+                <Badge className="bg-primary text-primary-foreground w-fit mb-2 border-transparent">
                   <Star className="w-3 h-3 mr-1.5" />
                   Top Pick of the Week
                 </Badge>
                 <h2 className="text-2xl font-bold text-white">{topPickVenue.name}</h2>
                 <p className="text-sm text-white/80">{topPickVenue.musicType}</p>
                 {topPickVenue.guestDJ && (
-                  <Badge variant="outline" className="mt-2 w-fit border-accent/70 bg-accent/20 text-accent-foreground backdrop-blur-sm">
+                  <Badge variant="outline" className="mt-2 w-fit border-primary/70 bg-primary/20 text-white backdrop-blur-sm">
                     Guest DJ: {topPickVenue.guestDJ}
                   </Badge>
                 )}
@@ -78,9 +78,9 @@ export default async function Home() {
         </section>
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 h-20 flex justify-around items-center px-4 backdrop-blur-sm">
+      <nav className="fixed bottom-0 left-0 right-0 bg-background/80 border-t border-border/50 h-20 flex justify-around items-center px-4 backdrop-blur-sm">
         <Link href="/" className="flex flex-col items-center gap-1 text-primary">
-          <div className="p-3 bg-primary/20 rounded-lg">
+          <div className="p-3 bg-primary/10 rounded-lg">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-list-music"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></svg>
           </div>
           <span className="text-xs font-medium">Explore</span>

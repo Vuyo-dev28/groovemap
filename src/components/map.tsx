@@ -31,9 +31,9 @@ const Map = ({ venues }: MapProps) => {
       {venues.map((venue) => (
         <Marker key={venue.id} position={venue.position}>
           <Popup>
-            <div className="text-foreground bg-background p-1 rounded-lg">
-              <h3 className="font-bold text-lg">{venue.name}</h3>
-              <p>{venue.musicType}</p>
+            <div className="p-1">
+              <h3 className="font-bold text-lg text-foreground">{venue.name}</h3>
+              <p className="text-muted-foreground">{venue.musicType}</p>
               <Link href={`/venue/${venue.id}`} className="text-primary hover:underline">
                 View Details
               </Link>
