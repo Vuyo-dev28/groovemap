@@ -40,7 +40,7 @@ const prompt = ai.definePrompt({
   name: 'topPickOfTheWeekPrompt',
   input: {schema: TopPickOfTheWeekInputSchema},
   output: {schema: TopPickOfTheWeekOutputSchema},
-  prompt: `Given the following list of venues, select the best "Top Pick of the Week" venue.
+  prompt: `Given the following list of venues, select the best "Top Pick of the Week" venue based on a combination of high ratings, positive user reviews, and energetic activity level.
 
 Venues:
 {{#each venues}}
@@ -54,13 +54,12 @@ Venues:
   - User Reviews: {{this.userReviews}}
 {{/each}}
 
-The top pick should be Velvet Underground.
-Explain the reason why the top pick was picked as well.
+Explain the reason why the top pick was chosen.
 
-Output should be a JSON object.
+Your output must be a valid JSON object matching this schema:
 {
   "topPick": "The name of the top pick",
-    "reason": "Why the venue was picked"
+  "reason": "Why the venue was picked"
 }
 `,
 });
