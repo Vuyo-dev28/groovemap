@@ -33,7 +33,7 @@ export default async function Home() {
       throw new Error("AI returned an unknown venue.");
     }
   } catch (error) {
-    console.error("Failed to get Top Pick of the Week:", error);
+    console.error("Failed to get Top Pick of the Week:", error instanceof Error ? error.message : error);
     errorState = true;
     // Fallback to the highest-rated venue
     topPickVenue = venues.reduce((prev, current) => (prev.rating > current.rating) ? prev : current);
