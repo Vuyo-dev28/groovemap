@@ -11,13 +11,13 @@ const Map = dynamic(() => import('@/components/map'), {
 export default function MapPage() {
   return (
     <div className="bg-background text-foreground min-h-screen flex flex-col">
-      <header className="p-4 flex items-center gap-4 bg-card z-10">
+      <header className="p-4 flex items-center gap-4 bg-card z-10 shrink-0">
         <Link href="/" className="p-2">
             <ChevronLeft className="w-6 h-6 text-foreground" />
         </Link>
         <h1 className="text-lg font-bold">Map View</h1>
       </header>
-      <main className="flex-1 relative">
+      <main className="flex-grow relative">
         <Map venues={venues} />
       </main>
     </div>
